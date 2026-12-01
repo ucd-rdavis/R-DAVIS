@@ -21,7 +21,8 @@ subtitle: Iteration, iteration, iteration, iter
 
 ## Videos
 
-- [Iteration]()
+- [Iteration: for loops](https://video.ucdavis.edu/media/Wk10_Iteration_For_Loops/1_0i5obkh0/420714533)
+- [Iteration: apply functions](https://video.ucdavis.edu/media/Wk10_Iteraction_Apply_Functions/1_iuy814dd/420714533)
 - [Video Discussion](https://canvas.ucdavis.edu/courses/1098028/assignments/1714924)
 
 ## In Class Coding
