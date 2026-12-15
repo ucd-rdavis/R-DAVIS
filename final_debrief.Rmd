@@ -91,11 +91,11 @@ ggplot(sc, aes(x = midterm_raw, y = final_score)) +
 Here's the same comparison, viewed as before-and-after distributions:
 ```{r,warning = F}
 sc |>
-  select(rank, `Midterm (original)` = midterm_raw, `Midterm (adjusted)` = midterm_adjusted,
+  select(rank, `Midterm (original)` = midterm_raw,
          Final = final_score) |>
   pivot_longer(-rank, names_to = 'Exam', values_to = 'Score') |>
   ## factor() puts the exams in time order rather than alphabetical order
-  mutate(Exam = factor(Exam, levels = c('Midterm (original)', 'Midterm (adjusted)', 'Final'))) |>
+  mutate(Exam = factor(Exam, levels = c('Midterm (original)',  'Final'))) |>
   ggplot(aes(x = Exam, y = Score)) +
   geom_boxplot(outlier.shape = NA, fill = 'grey90') +
   geom_jitter(width = 0.15, height = 0, alpha = 0.6) +
