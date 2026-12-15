@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Final Debrief</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<script src="site_libs/navigation-1.1/codefolding.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="site_libs_extra/academicons-1.8.0/css/academicons.css"/>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+<style type="text/css">
+.code-folding-btn { margin-bottom: 4px; }
+</style>
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html"></a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Home</a>
+</li>
+<li>
+  <a href="outline.html">
+    <span class="fa fa-calendar fa-1x"></span>
+     
+    Outline
+  </a>
+</li>
+<li>
+  <a href="syllabus.html">
+    <span class="fa fa-map fa-1x"></span>
+     
+    Syllabus
+  </a>
+</li>
+<li>
+  <a href="AI.html">
+    <span class="fa fa-robot fa-1x"></span>
+     
+    AI
+  </a>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Set Up
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="computer_setup.html">Computer Setup</a>
+    </li>
+    <li>
+      <a href="setting_up_git.html">Setting up Git Repository</a>
+    </li>
+  </ul>
+</li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <span class="fa fa-book  fa-1x"></span>
+     
+    Lectures
+     
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu">
+    <li>
+      <a href="lesson_wk01_intro_r_rstudio.html">Wk01 Intro to Programming, R, &amp; RStudio</a>
+    </li>
+    <li>
+      <a href="lesson_wk02_project_management_and_data.html">Wk02 Project Management &amp; How R Thinks About Data</a>
+    </li>
+    <li>
+      <a href="lesson_wk03_spreadsheets_and_data_import.html">Wk03 Spreadsheet Best Practices &amp; Data Import</a>
+    </li>
+    <li>
+      <a href="lesson_wk04_data_manipulation_pt1.html">Wk04 Data Manipulation Pt1</a>
+    </li>
+    <li>
+      <a href="lesson_wk05_data_manipulation_pt2.html">Wk05 Data Manipulation Pt2</a>
+    </li>
+    <li>
+      <a href="midterm_debrief.html">Midterm Debrief</a>
+    </li>
+    <li>
+      <a href="lesson_wk07_data_visualization.html">Wk07 Data Visualization I</a>
+    </li>
+    <li>
+      <a href="lesson_wk08_data_visualization_pt2.html">Wk08 Data Visualization II</a>
+    </li>
+    <li>
+      <a href="lesson_wk09_functions.html">Wk09 Functions</a>
+    </li>
+    <li>
+      <a href="lesson_wk10_iteration.html">Wk10 Iteration</a>
+    </li>
+    <li>
+      <a href="final_debrief.html">Final Debrief</a>
+    </li>
+  </ul>
+</li>
+<li>
+  <a href="labs.html">
+    <span class="fa fa-paperclip fa-1x"></span>
+     
+    Labs
+  </a>
+</li>
+<li>
+  <a href="resources.html">
+    <span class="fa fa-list"></span>
+     
+    Resources
+  </a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="contact.html">
+    <span class="fa fa-hand-spock-o"></span>
+     
+    Contact
+  </a>
+</li>
+<li>
+  <a href="https://github.com/ucd-rdavis/R-DAVIS">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+<div class="btn-group pull-right float-right">
+<button type="button" class="btn btn-default btn-xs btn-secondary btn-sm dropdown-toggle" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span>Code</span> <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-menu-right" style="min-width: 50px;">
+<li><a id="rmd-show-all-code" href="#">Show All Code</a></li>
+<li><a id="rmd-hide-all-code" href="#">Hide All Code</a></li>
+</ul>
+</div>
+
+
+
+<h1 class="title toc-ignore">Final Debrief</h1>
+
+</div>
+
+
+<div id="you-made-it" class="section level2">
+<h2>You made it</h2>
+<p>Congratulations: you finished R-DAVIS. Ten weeks ago a lot of you had
+never opened RStudio. On the final you read in two files, joined them,
+filtered them, wrote a function, made plots, summarized by group, and
+fit a model to every year of data in a split-apply-combine loop, all in
+80 minutes. That is a real workflow. Whatever your score, take a minute
+to appreciate how far that is from Week 1.</p>
+</div>
+<div id="final-results" class="section level2">
+<h2>Final results</h2>
+<p>Here’s how we scored the exam:</p>
+<pre class="r"><code>library(tidyverse)
+library(ggthemes)
+## de-identified scores: one row per student, in random order, no names or IDs
+sc &lt;- read_csv(&#39;https://ucd-rdavis.github.io/R-DAVIS/data/final_2026_scores_anon.csv&#39;)</code></pre>
+<div id="overall-scores" class="section level3">
+<h3>Overall scores</h3>
+<p>Here are all the final exam scores, once again sorted from lowest to
+highest with a smoother underneath.</p>
+<pre class="r"><code>sc &lt;- sc |&gt;
+  ## rank scores 1 (lowest) to n (highest)
+  mutate(rank = rank(final_score, ties.method = &#39;first&#39;))
+
+ggplot(sc, aes(x = rank, y = final_score)) +
+  geom_smooth() +
+  geom_point() +
+  theme_bw() + theme(axis.text.x = element_blank()) +
+  scale_y_continuous(name = &quot;% score&quot;, limits = c(0, 100)) +
+  scale_x_continuous(&#39;Students&#39;) +
+  ggtitle(&#39;Final exam scores (out of 100 points)&#39;)</code></pre>
+<p><img src="final_debrief_files/figure-html/unnamed-chunk-2-1.png" alt="" width="672" /></p>
+<p>The median final score was <strong>75.5</strong>, and 9 of 31 of you
+scored 90 or higher. The median raw midterm score was 66.</p>
+</div>
+<div id="points-by-exam-part" class="section level3">
+<h3>Points by exam part</h3>
+<p>Now let’s break the totals down by part, with cumulative point totals
+to see how far folks progressed through the exam.</p>
+<pre class="r"><code>## the part columns all look like &quot;3: Part 1: Import the Data (5.0 pts)&quot;; matches() selects them with a regular expression.
+## &quot;File Named Correctly&quot; is the stand-in for Part 0, the way the deduction was on the midterm.
+## we also keep rank as an anonymous ID column for indexing
+exam_parts &lt;- sc |&gt; select(matches(&quot;^[0-9]+: &quot;), rank)
+## the columns are already in exam order, so save that order before we clean up the names
+part_order &lt;- names(exam_parts)[names(exam_parts) != &#39;rank&#39;]
+## pivot to a long table with three columns: rank (exam id proxy), Part, and Points_Earned
+exam_part_long &lt;- pivot_longer(exam_parts, cols = -rank, names_to = &#39;Part&#39;, values_to = &#39;Points_Earned&#39;) |&gt;
+  ## a factor with explicit levels keeps exam order instead of alphabetical order
+  mutate(Part = factor(Part, levels = part_order))
+## here is some regex code you don&#39;t need to know: drop the leading &quot;N: &quot; and the trailing &quot;(N pts)&quot; from the labels
+levels(exam_part_long$Part) &lt;- gsub(&#39;^[0-9]+: |\\s\\(.*\\)$&#39;, &#39;&#39;, levels(exam_part_long$Part))
+
+## cumulative sum of points within each exam, in part order
+exam_cumulative &lt;- exam_part_long |&gt;
+  group_by(rank) |&gt;
+  arrange(rank, Part) |&gt;
+  mutate(Cumulative_Points = cumsum(Points_Earned))
+
+ggplot(exam_cumulative, aes(x = Part, y = Cumulative_Points, group = rank)) +
+  geom_point(pch = 21, alpha = 0.5) +
+  geom_line(lwd = 0.1) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), axis.title.x = element_blank()) +
+  ggtitle(&#39;Cumulative score by element&#39;)</code></pre>
+<p><img src="final_debrief_files/figure-html/unnamed-chunk-3-1.png" alt="" width="672" /></p>
+<p>The lines stay tightly bunched through Part 5: importing, joining,
+filtering, writing a function, and plotting all went really well. So the
+stuff that tripped a lot of folks up in October was solid by December.
+The spread opens up at Part 6, and most of the lost points came in the
+last two parts: Part 7 (the summary table) and Part 8 (the year-by-year
+loop).</p>
+</div>
+<div id="midterm-vs.-final" class="section level3">
+<h3>Midterm vs. final</h3>
+<p>Each point below is one student. Points above the dashed line scored
+higher on the final than on their <em>original</em> midterm (before the
+resubmission bump).</p>
+<pre class="r"><code>ggplot(sc, aes(x = midterm_raw, y = final_score)) +
+  ## 1:1 line: same score on both exams
+  geom_abline(slope = 1, intercept = 0, lty = 2, col = &#39;grey50&#39;) +
+  geom_point(size = 2, pch = 21, fill = &#39;grey70&#39;) +
+  theme_bw() +
+  scale_x_continuous(name = &#39;Original midterm score (%)&#39;, limits = c(0, 100)) +
+  scale_y_continuous(name = &#39;Final exam score (%)&#39;, limits = c(0, 100)) +
+  coord_equal() +
+  ggtitle(&#39;Final vs. midterm&#39;)</code></pre>
+<p><img src="final_debrief_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" /></p>
+<p>25 of 31 students scored higher on the final than on their original
+midterm, and the median change was <strong>+10.5 points</strong>. That’s
+even though the final covered more material: functions, plotting, and
+iteration all came after the midterm. The two scores are also strongly
+related (correlation = 0.81). The skills build on each other, so the
+folks who got stuck early on the midterm usually had more catching up to
+do. Many of you did that catching up.</p>
+<p>Here’s the same comparison, viewed as before-and-after
+distributions:</p>
+<pre class="r"><code>sc |&gt;
+  select(rank, `Midterm (original)` = midterm_raw, `Midterm (adjusted)` = midterm_adjusted,
+         Final = final_score) |&gt;
+  pivot_longer(-rank, names_to = &#39;Exam&#39;, values_to = &#39;Score&#39;) |&gt;
+  ## factor() puts the exams in time order rather than alphabetical order
+  mutate(Exam = factor(Exam, levels = c(&#39;Midterm (original)&#39;, &#39;Midterm (adjusted)&#39;, &#39;Final&#39;))) |&gt;
+  ggplot(aes(x = Exam, y = Score)) +
+  geom_boxplot(outlier.shape = NA, fill = &#39;grey90&#39;) +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.6) +
+  theme_bw() + theme(axis.title.x = element_blank()) +
+  scale_y_continuous(name = &#39;Score (%)&#39;, limits = c(0, 100))</code></pre>
+<p><img src="final_debrief_files/figure-html/unnamed-chunk-5-1.png" alt="" width="672" /></p>
+<p>Your own exam scores are on Canvas/Gradescope. If something looks
+off, email us and we’ll take a look.</p>
+</div>
+</div>
+<div id="where-to-go-from-here" class="section level2">
+<h2>Where to go from here</h2>
+<p>Keep coding!</p>
+<p>Thanks for a great quarter, and have a great winter break.</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+<script>
+$(document).ready(function () {
+  window.initializeCodeFolding("hide" === "show");
+});
+</script>
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
