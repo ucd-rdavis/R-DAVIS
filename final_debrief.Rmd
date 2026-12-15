@@ -86,7 +86,7 @@ ggplot(sc, aes(x = midterm_raw, y = final_score)) +
   ggtitle('Final vs. midterm')
 ```
 
-`r sum(sc$final_score > sc$midterm_raw)` of `r nrow(sc)` students scored higher on the final than on their original midterm, and the median change was **`r sprintf("%+.1f", median(sc$final_score - sc$midterm_raw))` points**. That's even though the final covered more material: functions, plotting, and iteration all came after the midterm. The two scores are also strongly related (correlation = `r round(cor(sc$midterm_raw, sc$final_score), 2)`). The skills build on each other, so the folks who got stuck early on the midterm usually had more catching up to do. Many of you did that catching up.
+`r sum(sc$final_score > sc$midterm_raw)` of `r nrow(sc)` students scored higher on the final than on their original midterm, and the median change was **`r sprintf("%+.1f", median(sc$final_score - sc$midterm_raw))` points**. That's even though the final covered more material: functions, plotting, and iteration all came after the midterm.
 
 Here's the same comparison, viewed as before-and-after distributions:
 ```{r,warning = F}
