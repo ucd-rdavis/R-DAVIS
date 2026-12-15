@@ -404,6 +404,9 @@ div.tocify {
     <li>
       <a href="lesson_wk10_iteration.html">Wk10 Iteration</a>
     </li>
+    <li>
+      <a href="final_debrief.html">Final Debrief</a>
+    </li>
   </ul>
 </li>
 <li>
@@ -545,7 +548,7 @@ can really even formulate a question for them. Import the mystery
 dataset using:</p>
 <pre class="r"><code>mystery &lt;- read_csv(&quot;https://ucd-rdavis.github.io/R-DAVIS/data/mysteryData.csv&quot;)</code></pre>
 <pre><code>## Rows: 91325 Columns: 3
-## ── Column specification ──────────────────────────────────────────────
+## ── Column specification ────────────────────────────────────────────────────────
 ## Delimiter: &quot;,&quot;
 ## chr (1): Group
 ## dbl (2): x, y
@@ -668,8 +671,8 @@ yearly_rated &lt;- eis %&gt;%
 ## ℹ Summaries were computed grouped by filed_year and agency.
 ## ℹ Output is grouped by filed_year.
 ## ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
-## ℹ Use `summarise(.by = c(filed_year, agency))` for per-operation
-##   grouping (`?dplyr::dplyr_by`) instead.</code></pre>
+## ℹ Use `summarise(.by = c(filed_year, agency))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.</code></pre>
 <pre class="r"><code>ggplot(data = yearly_rated, mapping = aes(x = filed_year, y = share_rated)) +
   geom_line() +
   facet_wrap(~ agency) +
