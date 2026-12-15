@@ -1,0 +1,112 @@
+---
+title: "Final Debrief"
+output:
+  html_document:
+    code_folding: hide
+---
+
+## You made it
+Congratulations: you finished R-DAVIS. Ten weeks ago a lot of you had never opened RStudio. On the final you read in two files, joined them, filtered them, wrote a function, made plots, summarized by group, and fit a model to every year of data in a split-apply-combine loop, all in 80 minutes. That is a real workflow. Whatever your score, take a minute to appreciate how far that is from Week 1.
+
+## Final results
+
+Here's how we scored the exam:
+```{r, message=F,warning=F}
+library(tidyverse)
+library(ggthemes)
+## de-identified scores: one row per student, in random order, no names or IDs
+sc <- read_csv('https://ucd-rdavis.github.io/R-DAVIS/data/final_2026_scores_anon.csv')
+```
+
+### Overall scores
+
+Here are all the final exam scores, once again sorted from lowest to highest with a smoother underneath.
+```{r,warning = F,message = F}
+sc <- sc |>
+  ## rank scores 1 (lowest) to n (highest)
+  mutate(rank = rank(final_score, ties.method = 'first'))
+
+ggplot(sc, aes(x = rank, y = final_score)) +
+  geom_smooth() +
+  geom_point() +
+  theme_bw() + theme(axis.text.x = element_blank()) +
+  scale_y_continuous(name = "% score", limits = c(0, 100)) +
+  scale_x_continuous('Students') +
+  ggtitle('Final exam scores (out of 100 points)')
+```
+
+The median final score was **`r median(sc$final_score)`**, and `r sum(sc$final_score >= 90)` of `r nrow(sc)` of you scored 90 or higher. The median raw midterm score was `r median(sc$midterm_raw)`.
+
+### Points by exam part
+
+Now let's break the totals down by part, with cumulative point totals to see how far folks progressed through the exam.
+
+```{r}
+## the part columns all look like "3: Part 1: Import the Data (5.0 pts)"; matches() selects them with a regular expression.
+## "File Named Correctly" is the stand-in for Part 0, the way the deduction was on the midterm.
+## we also keep rank as an anonymous ID column for indexing
+exam_parts <- sc |> select(matches("^[0-9]+: "), rank)
+## the columns are already in exam order, so save that order before we clean up the names
+part_order <- names(exam_parts)[names(exam_parts) != 'rank']
+## pivot to a long table with three columns: rank (exam id proxy), Part, and Points_Earned
+exam_part_long <- pivot_longer(exam_parts, cols = -rank, names_to = 'Part', values_to = 'Points_Earned') |>
+  ## a factor with explicit levels keeps exam order instead of alphabetical order
+  mutate(Part = factor(Part, levels = part_order))
+## here is some regex code you don't need to know: drop the leading "N: " and the trailing "(N pts)" from the labels
+levels(exam_part_long$Part) <- gsub('^[0-9]+: |\\s\\(.*\\)$', '', levels(exam_part_long$Part))
+
+## cumulative sum of points within each exam, in part order
+exam_cumulative <- exam_part_long |>
+  group_by(rank) |>
+  arrange(rank, Part) |>
+  mutate(Cumulative_Points = cumsum(Points_Earned))
+
+ggplot(exam_cumulative, aes(x = Part, y = Cumulative_Points, group = rank)) +
+  geom_point(pch = 21, alpha = 0.5) +
+  geom_line(lwd = 0.1) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), axis.title.x = element_blank()) +
+  ggtitle('Cumulative score by element')
+```
+
+The lines stay tightly bunched through Part 5: importing, joining, filtering, writing a function, and plotting all went really well. So the stuff that tripped a lot of folks up in October was solid by December. The spread opens up at Part 6, and most of the lost points came in the last two parts: Part 7 (the summary table) and Part 8 (the year-by-year loop).
+
+### Midterm vs. final
+
+Each point below is one student. Points above the dashed line scored higher on the final than on their *original* midterm (before the resubmission bump).
+```{r,warning = F}
+ggplot(sc, aes(x = midterm_raw, y = final_score)) +
+  ## 1:1 line: same score on both exams
+  geom_abline(slope = 1, intercept = 0, lty = 2, col = 'grey50') +
+  geom_point(size = 2, pch = 21, fill = 'grey70') +
+  theme_bw() +
+  scale_x_continuous(name = 'Original midterm score (%)', limits = c(0, 100)) +
+  scale_y_continuous(name = 'Final exam score (%)', limits = c(0, 100)) +
+  coord_equal() +
+  ggtitle('Final vs. midterm')
+```
+
+`r sum(sc$final_score > sc$midterm_raw)` of `r nrow(sc)` students scored higher on the final than on their original midterm, and the median change was **`r sprintf("%+.1f", median(sc$final_score - sc$midterm_raw))` points**. That's even though the final covered more material: functions, plotting, and iteration all came after the midterm. The two scores are also strongly related (correlation = `r round(cor(sc$midterm_raw, sc$final_score), 2)`). The skills build on each other, so the folks who got stuck early on the midterm usually had more catching up to do. Many of you did that catching up.
+
+Here's the same comparison, viewed as before-and-after distributions:
+```{r,warning = F}
+sc |>
+  select(rank, `Midterm (original)` = midterm_raw, `Midterm (adjusted)` = midterm_adjusted,
+         Final = final_score) |>
+  pivot_longer(-rank, names_to = 'Exam', values_to = 'Score') |>
+  ## factor() puts the exams in time order rather than alphabetical order
+  mutate(Exam = factor(Exam, levels = c('Midterm (original)', 'Midterm (adjusted)', 'Final'))) |>
+  ggplot(aes(x = Exam, y = Score)) +
+  geom_boxplot(outlier.shape = NA, fill = 'grey90') +
+  geom_jitter(width = 0.15, height = 0, alpha = 0.6) +
+  theme_bw() + theme(axis.title.x = element_blank()) +
+  scale_y_continuous(name = 'Score (%)', limits = c(0, 100))
+```
+
+Your own exam scores are on Canvas/Gradescope. If something looks off, email us and we'll take a look.
+
+## Where to go from here
+
+Keep coding! 
+
+Thanks for a great quarter, and have a great winter break.
