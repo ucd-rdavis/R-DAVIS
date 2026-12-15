@@ -40,6 +40,8 @@ navbar:
       href: lesson_wk09_functions.html
     - text: Wk10 Iteration
       href: lesson_wk10_iteration.html
+    - text: Final Debrief
+      href: final_debrief.html
   - text: Labs
     icon: fa-paperclip fa-1x
     href: labs.html
